@@ -1,0 +1,16 @@
+# Build outputs
+dist/
+build/
+*.exe
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Runtime / local data — never commit
+Backups/
+diagnostics/
+HANDOFF.md
+*.bak
