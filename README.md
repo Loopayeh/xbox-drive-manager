@@ -2,7 +2,7 @@
 
 **Xbox Drive Manager** is a small, safe Windows utility for external Xbox drives: it repairs the legacy Xbox GPT, switches the drive between **Xbox mode** (console) and **PC mode** (Windows Explorer), and backs up / restores the boot sectors before every change.
 
-Graphite UI (shared with our other tools), built-in guide, automatic updates, single-file EXE and a per-user Windows Setup.
+Includes a built-in guide and a per-user Windows Setup.
 
 ![Xbox Drive Manager](docs/screenshot.png)
 
