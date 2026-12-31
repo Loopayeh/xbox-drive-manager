@@ -4,6 +4,9 @@
 
 Includes a built-in guide and a per-user Windows Setup.
 
+> [!WARNING]
+> **Use with caution.** Xbox Drive Manager is much better and safer than older Xbox drive tools — it backs up MBR + GPT before every change and verifies each step — but it still edits raw disk structures. A wrong click, especially **Format Standard Xbox**, erases the drive permanently. Read the [Guide](GUIDE.md), keep backups and use it at your own risk.
+
 ![Xbox Drive Manager](docs/screenshot.png)
 
 | Guide | About & Credits |
