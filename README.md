@@ -16,7 +16,7 @@ Get `XboxDriveManager-Setup-X.Y.Z.exe` from [Releases](../../releases).
 
 - The **Setup** installs the **folder build** (EXE + `_internal`) per-user to `%LOCALAPPDATA%\Programs\Xbox Drive Manager` (no admin needed to install) — it opens fast because nothing is extracted on every launch. It adds a Start Menu entry and optional desktop shortcut, and includes an uninstaller.
 - The app asks for **Administrator** (UAC) when it starts, because reading/writing raw disk sectors requires it.
-- A portable **single-file** `Xbox Drive Manager.exe` is also produced by the build and works without installing. Each release attaches the Setup installer; the updater looks for `XboxDriveManager-Setup-*.exe`.
+- A portable **single-file** build is attached as `XboxDriveManager-<version>-portable.exe` (built as `Xbox Drive Manager.exe`) and works without installing. Each release also includes `SHA256SUMS-<version>.txt`; the updater looks for `XboxDriveManager-Setup-*.exe`.
 - On first launch the **About** window opens (credits, support links and the update setting).
 
 **Requirements:** Windows 10/11 x64. The EXE is self-contained — no Python install needed.
