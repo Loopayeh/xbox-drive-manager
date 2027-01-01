@@ -86,6 +86,17 @@ The version and Win32 version resource are generated from `APP_VERSION` in `xbox
 python -m unittest discover -s tests -v
 ```
 
+## Semi-closed source
+
+The source repository is private; only built release artifacts are published publicly. Shipped builds never contain the Python source:
+
+- PyInstaller runs with `--optimize 2`, so docstrings and asserts are stripped from the bytecode packed inside the PYZ archive; no loose `.py` files are added as data (the only `--add-data` payload is `assets/`).
+- `build-release.ps1` fails the build if any `.py` / `.pyw` file would end up in the folder build that the Setup ships.
+- The installer only bundles the compiled folder build (`Xbox Drive Manager.exe` + `_internal`) plus docs; it does not include `xboxDriveManager.py`, `launcher.ps1` or the `.bat` launcher.
+- The updater repository can be redirected for testing with `XDM_UPDATE_REPO` / `XDM_UPDATE_API` (default `Loopayeh/xbox-drive-manager`).
+
+Honest limits: this is practical obfuscation, not DRM. PyInstaller bytecode can be extracted and decompiled by a determined reverse engineer (`--optimize 2` only removes docstrings and asserts), and the logo files under `assets/` are loose data because the app loads them at runtime.
+
 ## Repository layout
 
 | Path | Purpose |

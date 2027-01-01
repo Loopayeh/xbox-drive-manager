@@ -107,8 +107,14 @@ $icon = Join-Path $root 'assets\logo.ico'
 $assets = Join-Path $root 'assets'
 
 function Get-BaseArgs([string]$Mode) {
+    # Semi-closed source hardening: --optimize 2 strips docstrings/asserts from
+    # the bundled bytecode (which PyInstaller keeps inside the PYZ archive, not
+    # as loose .py files).  -s/--strip is intentionally not passed on Windows
+    # (PyInstaller does not recommend it for PE files) and no --debug flags are
+    # used, so no debug info or loose sources are added.
     $list = @(
         '-m', 'PyInstaller', '--noconfirm', $Mode, '--windowed', '--uac-admin',
+        '--optimize', '2',
         '--name', 'Xbox Drive Manager',
         '--icon', $icon,
         '--version-file', $viPath,
@@ -116,6 +122,17 @@ function Get-BaseArgs([string]$Mode) {
     )
     if (-not $NoClean) { $list += '--clean' }
     return $list
+}
+
+function Assert-NoLoosePythonSources([string]$Folder) {
+    # Guard: the shipped folder/installer payload must never contain readable
+    # .py/.pyw source files alongside the compiled EXE.
+    $loose = @(Get-ChildItem -LiteralPath $Folder -Recurse -File -Force | Where-Object {
+        $_.Extension -ieq '.py' -or $_.Extension -ieq '.pyw'
+    })
+    if ($loose.Count -gt 0) {
+        throw "Refusing to ship loose Python sources in ${Folder}: $($loose[0].FullName)"
+    }
 }
 
 # --- 1) Portable single-file EXE ------------------------------------------
@@ -149,6 +166,7 @@ if (Test-Path -LiteralPath $folderFull) {
     Remove-Item -LiteralPath $folderFull -Recurse -Force
 }
 Copy-Item -LiteralPath $builtFolderSrc -Destination $folderFull -Recurse -Force
+Assert-NoLoosePythonSources $folderFull
 $folderExe = Join-Path $folderFull 'Xbox Drive Manager.exe'
 Write-Host "Folder build: $folderFull" -ForegroundColor Green
 

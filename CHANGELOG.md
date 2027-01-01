@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Semi-closed source hardening**: PyInstaller now builds with `--optimize 2` (docstrings/asserts stripped from bytecode), `build-release.ps1` guards the shipped folder build against loose `.py`/`.pyw` files, and `tests/test_packaging.py` covers the packaging rules. README documents the semi-closed source policy and its honest limits.
+
 ## v1.4 — 2026-12-29
 
 - **Windows Setup installer** (`XboxDriveManager-Setup-1.4.exe`): per-user install of the **folder build** (`Xbox Drive Manager.exe` + `_internal`, fast startup; no admin needed to install), Start Menu entry, optional desktop shortcut, uninstaller; upgrades replace the previous version. A portable single-file EXE is still produced too.
